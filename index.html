@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة شهادات سراج اليقين</title>
+    <!-- استدعاء خطوط عربية فخمة مطابقة للتصميم -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- مكتبة لتحويل التصميم إلى صورة قابلة للتحميل -->
+    <script src="https://cloudflare.com"></script>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <!-- لوحة التحكم الجانبية -->
+        <aside class="control-panel">
+            <h2>إعدادات الشهادة</h2>
+            
+            <div class="input-group">
+                <label for="recipientName">اسم المكرم / المكرمة:</label>
+                <input type="text" id="recipientName" value="خلود ياسر" placeholder="اكتب الاسم هنا...">
+            </div>
+
+            <div class="input-group">
+                <label>اختر لون الخلفية (102 لون متاح):</label>
+                <div class="featured-colors">
+                    <button class="color-btn active" data-color="#050505" style="background: #050505;" title="أسود ملكي">أسود</button>
+                    <button class="color-btn" data-color="#580814" style="background: #580814;" title="برغاندي فاخر">برغاندي</button>
+                </div>
+                <div id="colorsGrid" class="colors-grid">
+                    <!-- سيتم توليد الـ 100 لون هنا تلقائياً بواسطة JavaScript -->
+                </div>
+            </div>
+
+            <button id="downloadBtn" class="download-btn">تحميل الشهادة كصورة (PNG)</button>
+        </aside>
+
+        <!-- منطقة عرض الشهادة -->
+        <main class="preview-area">
+            <div id="certificateCanvas" class="certificate-container">
+                <!-- طبقة اللون المختار -->
+                <div id="bgColorLayer" class="bg-color-layer"></div>
+                
+                <!-- صورة القالب الأساسية (تحتوي على الزخارف والفوانيس والمسجد واللوجو) -->
+                <img src="template.png" alt="قالب الشهادة" class="template-base" id="templateImg">
+
+                <!-- طبقة تغطية الاسم القديم وتحديث الاسم الجديد -->
+                <div class="name-ribbon-overlay">
+                    <span id="displayName">خلود ياسر</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
